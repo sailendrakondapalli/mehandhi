@@ -1,37 +1,41 @@
 import { motion, AnimatePresence } from 'framer-motion'
+import { photos } from '../photos'
 
 export default function IntroAnimation({ onComplete }) {
   return (
     <AnimatePresence>
       <motion.div
         className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden"
-        style={{ background: 'linear-gradient(135deg, #800020, #5a0015)' }}
+        style={{ background: '#3a0010' }}
         initial={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         transition={{ duration: 0.5 }}
       >
+        {/* Background local photo */}
+        <div
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: `url('${photos.intro}')` }}
+        />
+        <div className="absolute inset-0" style={{ background: 'rgba(58,0,16,0.40)' }} />
+
+
         {/* Left hand door */}
         <motion.div
           className="absolute inset-y-0 left-0 w-1/2 flex items-center justify-end pr-4"
-          style={{ background: 'linear-gradient(to right, #5a0015, #800020)', originX: 0 }}
+          style={{ background: 'linear-gradient(to right, rgba(58,0,16,0.9), rgba(90,0,21,0.85))', originX: 0 }}
           initial={{ x: 0 }}
           animate={{ x: '-100%' }}
           transition={{ duration: 1.2, delay: 1.8, ease: [0.76, 0, 0.24, 1] }}
         >
           <div className="text-right">
             <div className="text-8xl select-none" style={{ filter: 'drop-shadow(0 0 20px rgba(212,160,23,0.6))' }}>🤚</div>
-            <div className="w-full h-full absolute inset-0 opacity-20"
-              style={{
-                backgroundImage: 'repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(212,160,23,0.1) 10px, rgba(212,160,23,0.1) 20px)'
-              }}
-            />
           </div>
         </motion.div>
 
         {/* Right hand door */}
         <motion.div
           className="absolute inset-y-0 right-0 w-1/2 flex items-center justify-start pl-4"
-          style={{ background: 'linear-gradient(to left, #5a0015, #800020)', originX: 1 }}
+          style={{ background: 'linear-gradient(to left, rgba(58,0,16,0.9), rgba(90,0,21,0.85))', originX: 1 }}
           initial={{ x: 0 }}
           animate={{ x: '100%' }}
           transition={{ duration: 1.2, delay: 1.8, ease: [0.76, 0, 0.24, 1] }}
@@ -57,7 +61,7 @@ export default function IntroAnimation({ onComplete }) {
           </motion.div>
           <motion.h1
             className="text-4xl md:text-5xl font-bold mb-3"
-            style={{ color: '#d4a017', fontFamily: 'Georgia, serif', textShadow: '0 2px 10px rgba(0,0,0,0.3)' }}
+            style={{ color: '#d4a017', fontFamily: 'Georgia, serif', textShadow: '0 2px 10px rgba(0,0,0,0.5)' }}
           >
             Hemanth Mehandi Artist
           </motion.h1>

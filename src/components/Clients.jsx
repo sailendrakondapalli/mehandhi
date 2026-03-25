@@ -1,5 +1,7 @@
 import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
+import { photos } from '../photos'
+import WaveDivider from './WaveDivider'
 
 const testimonials = [
   {
@@ -30,8 +32,15 @@ export default function Clients() {
   const inView = useInView(ref, { once: true, margin: '-80px' })
 
   return (
-    <section id="clients" className="py-20 px-4" style={{ background: 'linear-gradient(135deg, #5a0015 0%, #800020 100%)' }}>
-      <div className="max-w-5xl mx-auto" ref={ref}>
+    <section id="clients" className="py-20 pb-32 px-4 relative overflow-hidden">
+      {/* Background photo */}
+      <div
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: `url('${photos.clients}')` }}
+      />
+      <div className="absolute inset-0" style={{ background: 'rgba(58,0,16,0.45)' }} />
+
+      <div className="max-w-5xl mx-auto relative z-10" ref={ref}>
         <motion.div
           className="text-center mb-14"
           initial={{ opacity: 0, y: 30 }}
@@ -60,14 +69,14 @@ export default function Clients() {
               key={i}
               className="p-6 rounded-2xl"
               style={{
-                background: 'rgba(255,255,255,0.08)',
-                border: '1px solid rgba(212,160,23,0.3)',
-                backdropFilter: 'blur(10px)',
+                background: 'rgba(255,255,255,0.10)',
+                border: '1px solid rgba(212,160,23,0.35)',
+                backdropFilter: 'blur(8px)',
               }}
               initial={{ opacity: 0, y: 40 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6, delay: 0.2 + i * 0.15 }}
-              whileHover={{ y: -6, background: 'rgba(255,255,255,0.12)' }}
+              whileHover={{ y: -6, background: 'rgba(255,255,255,0.15)' }}
             >
               <div className="text-4xl mb-4 text-center">{t.emoji}</div>
               <div className="flex justify-center gap-1 mb-4">
@@ -85,6 +94,13 @@ export default function Clients() {
             </motion.div>
           ))}
         </div>
+      </div>
+
+      {/* Wave into Gallery — dark */}
+      <div className="absolute bottom-0 left-0 w-full overflow-hidden leading-none">
+        <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style={{ display: 'block', width: '100%', height: '80px' }}>
+          <path d="M0,40 C320,0 640,80 960,40 C1120,20 1280,60 1440,40 L1440,80 L0,80 Z" fill="#3a0010" />
+        </svg>
       </div>
     </section>
   )

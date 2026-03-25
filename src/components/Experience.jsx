@@ -1,5 +1,7 @@
 import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
+import { photos } from '../photos'
+import WaveDivider from './WaveDivider'
 
 const timeline = [
   { year: '2019', title: 'Started the Journey', desc: 'Began learning traditional Mehandi art under master artists in Rajasthan.', emoji: '🌱' },
@@ -22,8 +24,15 @@ export default function Experience() {
   const inView = useInView(ref, { once: true, margin: '-80px' })
 
   return (
-    <section id="experience" className="py-20 px-4" style={{ background: '#fdf6e3' }}>
-      <div className="max-w-5xl mx-auto" ref={ref}>
+    <section id="experience" className="py-20 pb-32 px-4 relative overflow-hidden">
+      {/* Background photo */}
+      <div
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: `url('${photos.experience}')` }}
+      />
+      <div className="absolute inset-0" style={{ background: 'rgba(253,246,227,0.55)' }} />
+
+      <div className="max-w-5xl mx-auto relative z-10" ref={ref}>
         <motion.div
           className="text-center mb-14"
           initial={{ opacity: 0, y: 30 }}
@@ -68,20 +77,14 @@ export default function Experience() {
                 animate={inView ? { opacity: 1, x: 0 } : {}}
                 transition={{ duration: 0.6, delay: 0.2 + i * 0.1 }}
               >
-                {/* Dot */}
                 <div
                   className="absolute left-4 md:left-1/2 w-8 h-8 rounded-full flex items-center justify-center text-sm -translate-x-1/2 z-10"
                   style={{ background: 'linear-gradient(135deg, #d4a017, #f0c040)', boxShadow: '0 0 0 4px #fdf6e3' }}
                 >
                   {item.emoji}
                 </div>
-
-                {/* Card */}
                 <div className={`md:w-5/12 ${i % 2 === 0 ? 'md:mr-auto md:pr-8' : 'md:ml-auto md:pl-8'}`}>
-                  <div
-                    className="p-4 rounded-xl card-shadow"
-                    style={{ background: 'white', border: '1px solid rgba(212,160,23,0.15)' }}
-                  >
+                  <div className="p-4 rounded-xl card-shadow" style={{ background: 'white', border: '1px solid rgba(212,160,23,0.15)' }}>
                     <span className="text-xs font-bold px-2 py-1 rounded-full mb-2 inline-block" style={{ background: '#800020', color: '#d4a017' }}>
                       {item.year}
                     </span>
@@ -93,6 +96,14 @@ export default function Experience() {
             ))}
           </div>
         </div>
+      </div>
+
+      {/* Wave into Clients dark */}
+      {/* Wave into Clients — cream */}
+      <div className="absolute bottom-0 left-0 w-full overflow-hidden leading-none">
+        <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style={{ display: 'block', width: '100%', height: '80px' }}>
+          <path d="M0,40 C320,80 640,0 960,40 C1120,60 1280,20 1440,40 L1440,80 L0,80 Z" fill="#fdf6e3" />
+        </svg>
       </div>
     </section>
   )

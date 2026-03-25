@@ -1,18 +1,19 @@
 import { useState, useRef } from 'react'
 import { motion, useInView, AnimatePresence } from 'framer-motion'
+import { photos } from '../photos'
+import WaveDivider from './WaveDivider'
 
-// Gallery items using emoji art as placeholders (replace with real images)
-const galleryItems = [
-  { id: 1, emoji: '🌸', label: 'Bridal Full Hand', color: '#ffe0e8', accent: '#800020' },
-  { id: 2, emoji: '🌿', label: 'Arabic Pattern', color: '#e0f5d0', accent: '#2d6a2d' },
-  { id: 3, emoji: '🌺', label: 'Floral Design', color: '#fff0c0', accent: '#8b6914' },
-  { id: 4, emoji: '✨', label: 'Glitter Mehandi', color: '#e8e0ff', accent: '#5a2d8b' },
-  { id: 5, emoji: '🦚', label: 'Peacock Design', color: '#d0f0ff', accent: '#1a6b8b' },
-  { id: 6, emoji: '🌙', label: 'Crescent Pattern', color: '#ffe8d0', accent: '#8b4a14' },
-  { id: 7, emoji: '🌹', label: 'Rose Motif', color: '#ffd0d8', accent: '#8b1a2d' },
-  { id: 8, emoji: '🦋', label: 'Butterfly Design', color: '#d0ffe8', accent: '#1a8b4a' },
-  { id: 9, emoji: '🏵️', label: 'Mandala Art', color: '#fff5d0', accent: '#8b7014' },
+const labels = [
+  'Bridal Full Hand', 'Arabic Pattern', 'Floral Design',
+  'Engagement Mehandi', 'Festival Design', 'Bridal Feet',
+  'Party Mehandi', 'Rajasthani Style', 'Indo-Arabic Fusion',
 ]
+
+const galleryItems = photos.gallery.map((img, i) => ({
+  id: i + 1,
+  img,
+  label: labels[i] || `Design ${i + 1}`,
+}))
 
 function GalleryCard({ item, index, onClick }) {
   const ref = useRef(null)
@@ -22,32 +23,30 @@ function GalleryCard({ item, index, onClick }) {
     <motion.div
       ref={ref}
       className="relative rounded-2xl overflow-hidden cursor-pointer group"
-      style={{ background: item.color, aspectRatio: '1', minHeight: '180px' }}
+      style={{ aspectRatio: '1' }}
       initial={{ opacity: 0, scale: 0.85 }}
       animate={inView ? { opacity: 1, scale: 1 } : {}}
       transition={{ duration: 0.5, delay: index * 0.07 }}
       whileHover={{ scale: 1.03 }}
       onClick={() => onClick(item)}
     >
-      <div className="w-full h-full flex flex-col items-center justify-center p-4">
-        <div className="text-6xl mb-2 transition-transform duration-300 group-hover:scale-110">{item.emoji}</div>
-        <p className="text-xs font-semibold text-center" style={{ color: item.accent }}>{item.label}</p>
-      </div>
-
+      <img
+        src={item.img}
+        alt={item.label}
+        loading="lazy"
+        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+      />
       {/* Hover overlay */}
-      <motion.div
-        className="absolute inset-0 flex items-center justify-center"
-        style={{ background: 'rgba(90,0,21,0.75)' }}
-        initial={{ opacity: 0 }}
-        whileHover={{ opacity: 1 }}
-        transition={{ duration: 0.2 }}
+      <div
+        className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+        style={{ background: 'rgba(58,0,16,0.65)' }}
       >
         <div className="text-center">
           <div className="text-3xl mb-2">🔍</div>
           <p className="text-white text-sm font-semibold">{item.label}</p>
           <p className="text-yellow-300 text-xs mt-1">Click to view</p>
         </div>
-      </motion.div>
+      </div>
     </motion.div>
   )
 }
@@ -58,8 +57,15 @@ export default function Gallery() {
   const inView = useInView(ref, { once: true, margin: '-80px' })
 
   return (
-    <section id="gallery" className="py-20 px-4" style={{ background: '#fdf6e3' }}>
-      <div className="max-w-5xl mx-auto" ref={ref}>
+    <section id="gallery" className="py-20 pb-32 px-4 relative overflow-hidden">
+      {/* Background photo */}
+      <div
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: `url('${photos.gallery[0]}')` }}
+      />
+      <div className="absolute inset-0" style={{ background: 'rgba(253,246,227,0.50)' }} />
+
+      <div className="max-w-5xl mx-auto relative z-10" ref={ref}>
         <motion.div
           className="text-center mb-14"
           initial={{ opacity: 0, y: 30 }}
@@ -84,41 +90,54 @@ export default function Gallery() {
       </div>
 
       {/* Lightbox */}
-      <AnimatePresence>
-        {lightbox && (
+      <AnimatePresence>        {lightbox && (
           <motion.div
             className="fixed inset-0 z-50 flex items-center justify-center p-4"
-            style={{ background: 'rgba(0,0,0,0.85)' }}
+            style={{ background: 'rgba(0,0,0,0.92)' }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setLightbox(null)}
           >
             <motion.div
-              className="relative rounded-3xl p-12 max-w-sm w-full text-center"
-              style={{ background: lightbox.color }}
+              className="relative rounded-2xl overflow-hidden max-w-lg w-full"
               initial={{ scale: 0.7, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.7, opacity: 0 }}
               onClick={e => e.stopPropagation()}
             >
               <button
-                className="absolute top-4 right-4 w-8 h-8 rounded-full flex items-center justify-center text-white font-bold cursor-pointer border-none"
-                style={{ background: '#800020' }}
+                className="absolute top-3 right-3 z-10 w-9 h-9 rounded-full flex items-center justify-center text-white font-bold cursor-pointer border-none text-lg"
+                style={{ background: 'rgba(128,0,32,0.9)' }}
                 onClick={() => setLightbox(null)}
                 aria-label="Close"
               >
                 ✕
               </button>
-              <div className="text-9xl mb-4">{lightbox.emoji}</div>
-              <h3 className="text-xl font-bold" style={{ color: lightbox.accent, fontFamily: 'Georgia, serif' }}>
-                {lightbox.label}
-              </h3>
-              <p className="text-sm mt-2" style={{ color: '#6b3a2a' }}>Hemanth Mehandi Artist</p>
+              <img
+                src={lightbox.img}
+                alt={lightbox.label}
+                className="w-full object-cover rounded-2xl"
+                style={{ maxHeight: '80vh' }}
+              />
+              <div
+                className="absolute bottom-0 left-0 right-0 p-4 text-center"
+                style={{ background: 'linear-gradient(to top, rgba(58,0,16,0.9), transparent)' }}
+              >
+                <p className="text-white font-bold">{lightbox.label}</p>
+                <p className="text-yellow-300 text-xs">Hemanth Mehandi Artist</p>
+              </div>
             </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
+
+      {/* Wave into Contact — cream */}
+      <div className="absolute bottom-0 left-0 w-full overflow-hidden leading-none">
+        <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style={{ display: 'block', width: '100%', height: '80px' }}>
+          <path d="M0,40 C320,80 640,0 960,40 C1120,60 1280,20 1440,40 L1440,80 L0,80 Z" fill="#fdf6e3" />
+        </svg>
+      </div>
     </section>
   )
 }

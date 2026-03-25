@@ -1,5 +1,7 @@
 import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
+import { photos } from '../photos'
+import WaveDivider from './WaveDivider'
 
 const WHATSAPP_URL = 'https://wa.me/919368892860?text=Hi%20I%20want%20to%20book%20a%20Mehandi%20service'
 
@@ -14,8 +16,15 @@ export default function Contact() {
   const inView = useInView(ref, { once: true, margin: '-80px' })
 
   return (
-    <section id="contact" className="py-20 px-4" style={{ background: '#fdf6e3' }}>
-      <div className="max-w-4xl mx-auto" ref={ref}>
+    <section id="contact" className="py-20 pb-32 px-4 relative overflow-hidden">
+      {/* Background photo */}
+      <div
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: `url('${photos.contact}')` }}
+      />
+      <div className="absolute inset-0" style={{ background: 'rgba(253,246,227,0.50)' }} />
+
+      <div className="max-w-4xl mx-auto relative z-10" ref={ref}>
         <motion.div
           className="text-center mb-14"
           initial={{ opacity: 0, y: 30 }}
@@ -64,7 +73,7 @@ export default function Contact() {
 
           {/* CTA card */}
           <motion.div
-            className="p-8 rounded-3xl text-center"
+            className="p-8 rounded-3xl text-center relative overflow-hidden"
             style={{ background: 'linear-gradient(135deg, #800020, #5a0015)' }}
             initial={{ opacity: 0, x: 30 }}
             animate={inView ? { opacity: 1, x: 0 } : {}}
@@ -88,14 +97,18 @@ export default function Contact() {
             >
               💬 Chat on WhatsApp
             </motion.a>
-
             <div className="mt-6 pt-6 border-t" style={{ borderColor: 'rgba(212,160,23,0.2)' }}>
-              <p className="text-xs" style={{ color: '#c8956c' }}>
-                Available Mon–Sun · 9 AM – 8 PM
-              </p>
+              <p className="text-xs" style={{ color: '#c8956c' }}>Available Mon–Sun · 9 AM – 8 PM</p>
             </div>
           </motion.div>
         </div>
+      </div>
+
+      {/* Wave into Footer — dark */}
+      <div className="absolute bottom-0 left-0 w-full overflow-hidden leading-none">
+        <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style={{ display: 'block', width: '100%', height: '80px' }}>
+          <path d="M0,40 C320,0 640,80 960,40 C1120,20 1280,60 1440,40 L1440,80 L0,80 Z" fill="#3a0010" />
+        </svg>
       </div>
     </section>
   )

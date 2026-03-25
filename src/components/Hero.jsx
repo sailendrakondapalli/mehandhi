@@ -1,23 +1,19 @@
 import { motion } from 'framer-motion'
+import { photos } from '../photos'
+import WaveDivider from './WaveDivider'
 
 const WHATSAPP_URL = 'https://wa.me/919368892860?text=Hi%20I%20want%20to%20book%20a%20Mehandi%20service'
 
 export default function Hero() {
   return (
-    <section
-      id="hero"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden"
-      style={{
-        background: 'linear-gradient(135deg, #5a0015 0%, #800020 40%, #6b3a2a 100%)',
-      }}
-    >
-      {/* Decorative pattern overlay */}
+    <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden pb-24">
+      {/* Full background photo */}
       <div
-        className="absolute inset-0 opacity-10"
-        style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4a017' fill-opacity='1'%3E%3Cpath d='M30 30c0-11 9-20 20-20s20 9 20 20-9 20-20 20-20-9-20-20zm0 0c0 11-9 20-20 20S-10 41-10 30s9-20 20-20 20 9 20 20z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-        }}
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: `url('${photos.hero}')` }}
       />
+      <div className="absolute inset-0" style={{ background: 'rgba(58,0,16,0.35)' }} />
+
 
       {/* Floating decorative elements */}
       {['🌸', '✨', '🌿', '💫', '🌺'].map((emoji, i) => (
@@ -28,7 +24,7 @@ export default function Hero() {
             top: `${15 + i * 15}%`,
             left: i % 2 === 0 ? `${5 + i * 3}%` : undefined,
             right: i % 2 !== 0 ? `${5 + i * 3}%` : undefined,
-            opacity: 0.4,
+            opacity: 0.5,
           }}
           animate={{ y: [0, -15, 0], rotate: [0, 10, -10, 0] }}
           transition={{ duration: 3 + i, repeat: Infinity, delay: i * 0.5 }}
@@ -49,7 +45,7 @@ export default function Hero() {
 
         <motion.h1
           className="text-4xl md:text-6xl lg:text-7xl font-bold mb-4 leading-tight"
-          style={{ color: '#d4a017', fontFamily: 'Georgia, serif', textShadow: '2px 2px 8px rgba(0,0,0,0.4)' }}
+          style={{ color: '#d4a017', fontFamily: 'Georgia, serif', textShadow: '2px 2px 8px rgba(0,0,0,0.6)' }}
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
@@ -59,7 +55,7 @@ export default function Hero() {
 
         <motion.p
           className="text-xl md:text-2xl mb-3 font-light"
-          style={{ color: '#f5e6c8', letterSpacing: '0.05em' }}
+          style={{ color: '#f5e6c8', letterSpacing: '0.05em', textShadow: '1px 1px 4px rgba(0,0,0,0.5)' }}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.4 }}
@@ -69,7 +65,7 @@ export default function Hero() {
 
         <motion.p
           className="text-base md:text-lg mb-10 max-w-xl mx-auto"
-          style={{ color: '#e8c99a', opacity: 0.85 }}
+          style={{ color: '#e8c99a', textShadow: '1px 1px 3px rgba(0,0,0,0.5)' }}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.6 }}
@@ -99,7 +95,7 @@ export default function Hero() {
             onClick={() => document.querySelector('#gallery')?.scrollIntoView({ behavior: 'smooth' })}
             className="inline-flex items-center gap-2 px-8 py-4 rounded-full text-lg font-semibold border-2 cursor-pointer bg-transparent"
             style={{ borderColor: '#d4a017', color: '#d4a017' }}
-            whileHover={{ scale: 1.05, background: 'rgba(212,160,23,0.1)' }}
+            whileHover={{ scale: 1.05, background: 'rgba(212,160,23,0.15)' }}
             whileTap={{ scale: 0.97 }}
           >
             <span>🖼️</span> View Gallery
@@ -119,8 +115,8 @@ export default function Hero() {
             { value: '1000+', label: 'Events Covered' },
           ].map((stat, i) => (
             <div key={i} className="text-center">
-              <div className="text-2xl md:text-3xl font-bold" style={{ color: '#d4a017' }}>{stat.value}</div>
-              <div className="text-xs md:text-sm" style={{ color: '#e8c99a' }}>{stat.label}</div>
+              <div className="text-2xl md:text-3xl font-bold" style={{ color: '#d4a017', textShadow: '1px 1px 4px rgba(0,0,0,0.5)' }}>{stat.value}</div>
+              <div className="text-xs md:text-sm" style={{ color: '#f5e6c8' }}>{stat.label}</div>
             </div>
           ))}
         </motion.div>
@@ -136,6 +132,13 @@ export default function Hero() {
           <div className="w-1 h-3 rounded-full" style={{ background: '#d4a017' }} />
         </div>
       </motion.div>
+
+      {/* Wave into Services — fill with Services bg color */}
+      <div className="absolute bottom-0 left-0 w-full overflow-hidden leading-none">
+        <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style={{ display: 'block', width: '100%', height: '80px' }}>
+          <path d="M0,40 C320,80 640,0 960,40 C1120,60 1280,20 1440,40 L1440,80 L0,80 Z" fill="#fdf6e3" />
+        </svg>
+      </div>
     </section>
   )
 }

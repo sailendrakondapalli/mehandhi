@@ -1,5 +1,7 @@
 import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
+import { photos } from '../photos'
+import WaveDivider from './WaveDivider'
 
 const specializations = [
   'Bridal Mehandi', 'Arabic Patterns', 'Indo-Arabic Fusion',
@@ -11,23 +13,29 @@ export default function Artist() {
   const inView = useInView(ref, { once: true, margin: '-80px' })
 
   return (
-    <section id="artist" className="py-20 px-4" style={{ background: 'linear-gradient(135deg, #5a0015 0%, #800020 100%)' }}>
-      <div className="max-w-5xl mx-auto" ref={ref}>
+    <section id="artist" className="py-20 pb-32 px-4 relative overflow-hidden">
+      {/* Full background photo */}
+      <div
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: `url('${photos.artist}')` }}
+      />
+      <div className="absolute inset-0" style={{ background: 'rgba(58,0,16,0.45)' }} />
+
+      <div className="max-w-5xl mx-auto relative z-10" ref={ref}>
         <motion.div
           className="text-center mb-14"
           initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.7 }}
         >
-          <p className="text-sm font-semibold tracking-widest uppercase mb-2" style={{ color: '#d4a017' }}>Meet The Artist</p>
-          <h2 className="text-4xl md:text-5xl font-bold mb-4" style={{ color: '#f5e6c8', fontFamily: 'Georgia, serif' }}>
+          <p className="text-sm font-semibold tracking-widest uppercase mb-2" style={{ color: '#d4a017' }}>Meet The Artist</p>          <h2 className="text-4xl md:text-5xl font-bold mb-4" style={{ color: '#f5e6c8', fontFamily: 'Georgia, serif' }}>
             About Hemanth
           </h2>
           <div className="w-20 h-1 mx-auto rounded-full" style={{ background: 'linear-gradient(90deg, #d4a017, #f0c040)' }} />
         </motion.div>
 
         <div className="flex flex-col md:flex-row gap-12 items-center">
-          {/* Artist photo placeholder */}
+          {/* Artist photo */}
           <motion.div
             className="flex-shrink-0"
             initial={{ opacity: 0, x: -50 }}
@@ -35,13 +43,14 @@ export default function Artist() {
             transition={{ duration: 0.8, delay: 0.2 }}
           >
             <div
-              className="w-56 h-56 md:w-72 md:h-72 rounded-full flex items-center justify-center text-8xl"
-              style={{
-                background: 'linear-gradient(135deg, #d4a017, #f0c040)',
-                boxShadow: '0 0 0 6px rgba(212,160,23,0.3), 0 0 0 12px rgba(212,160,23,0.1)',
-              }}
+              className="w-56 h-56 md:w-72 md:h-72 rounded-full overflow-hidden"
+              style={{ boxShadow: '0 0 0 6px rgba(212,160,23,0.5), 0 0 0 12px rgba(212,160,23,0.2)' }}
             >
-              👨‍🎨
+              <img
+                src={photos.artist}
+                alt="Hemanth Mehandi Artist"
+                className="w-full h-full object-cover"
+              />
             </div>
           </motion.div>
 
@@ -63,9 +72,9 @@ export default function Artist() {
             </div>
 
             <p className="text-base leading-relaxed mb-6" style={{ color: '#e8c99a' }}>
-              With over 5 years of dedicated practice, Hemanth has mastered the ancient art of Mehandi, 
-              blending traditional Indian patterns with contemporary designs. His passion for this art form 
-              began in childhood, inspired by the rich cultural heritage of Rajasthan. Every design he creates 
+              With over 5 years of dedicated practice, Hemanth has mastered the ancient art of Mehandi,
+              blending traditional Indian patterns with contemporary designs. His passion for this art form
+              began in childhood, inspired by the rich cultural heritage of Rajasthan. Every design he creates
               is a unique story told through intricate patterns and natural henna.
             </p>
 
@@ -105,6 +114,13 @@ export default function Artist() {
             </div>
           </motion.div>
         </div>
+      </div>
+
+      {/* Wave into Experience — dark */}
+      <div className="absolute bottom-0 left-0 w-full overflow-hidden leading-none">
+        <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style={{ display: 'block', width: '100%', height: '80px' }}>
+          <path d="M0,40 C320,0 640,80 960,40 C1120,20 1280,60 1440,40 L1440,80 L0,80 Z" fill="#3a0010" />
+        </svg>
       </div>
     </section>
   )

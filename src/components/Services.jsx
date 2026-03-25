@@ -1,38 +1,15 @@
-import { motion } from 'framer-motion'
-import { useInView } from 'framer-motion'
+import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
+import { photos } from '../photos'
+import WaveDivider from './WaveDivider'
 
 const WHATSAPP_URL = 'https://wa.me/919368892860?text=Hi%20I%20want%20to%20book%20a%20Mehandi%20service'
 
 const services = [
-  {
-    emoji: '👰',
-    title: 'Bridal Mehandi',
-    description: 'Intricate full-hand and feet designs for the bride. Traditional patterns blended with modern motifs for your most special day.',
-    color: '#800020',
-    bg: 'linear-gradient(135deg, #fff5f7, #ffe0e8)',
-  },
-  {
-    emoji: '💍',
-    title: 'Engagement Mehandi',
-    description: 'Elegant and romantic designs to celebrate your engagement. Personalized patterns that tell your love story.',
-    color: '#6b3a2a',
-    bg: 'linear-gradient(135deg, #fff8f0, #ffe8d0)',
-  },
-  {
-    emoji: '🎉',
-    title: 'Party Mehandi',
-    description: 'Fun and trendy designs perfect for parties and celebrations. Quick application with stunning results.',
-    color: '#5a0015',
-    bg: 'linear-gradient(135deg, #f5fff0, #e0f5d0)',
-  },
-  {
-    emoji: '🪔',
-    title: 'Festival Mehandi',
-    description: 'Traditional and festive patterns for Eid, Diwali, Teej and all celebrations. Embrace the spirit of every festival.',
-    color: '#800020',
-    bg: 'linear-gradient(135deg, #fffbf0, #fff0c0)',
-  },
+  { img: photos.services1, title: 'Bridal Mehandi',     description: 'Intricate full-hand and feet designs for the bride. Traditional patterns blended with modern motifs for your most special day.' },
+  { img: photos.services2, title: 'Engagement Mehandi', description: 'Elegant and romantic designs to celebrate your engagement. Personalized patterns that tell your love story.' },
+  { img: photos.services3, title: 'Party Mehandi',      description: 'Fun and trendy designs perfect for parties and celebrations. Quick application with stunning results.' },
+  { img: photos.services4, title: 'Festival Mehandi',   description: 'Traditional and festive patterns for Eid, Diwali, Teej and all celebrations. Embrace the spirit of every festival.' },
 ]
 
 function ServiceCard({ service, index }) {
@@ -42,19 +19,26 @@ function ServiceCard({ service, index }) {
   return (
     <motion.div
       ref={ref}
-      className="rounded-2xl overflow-hidden card-shadow cursor-pointer"
-      style={{ background: service.bg }}
+      className="rounded-2xl overflow-hidden card-shadow bg-white"
       initial={{ opacity: 0, y: 40 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.6, delay: index * 0.15 }}
-      whileHover={{ y: -8, boxShadow: '0 12px 40px rgba(107,58,42,0.25)' }}
+      whileHover={{ y: -8, boxShadow: '0 16px 40px rgba(107,58,42,0.3)' }}
     >
-      <div className="p-6 flex flex-col h-full">
-        <div className="text-5xl mb-4 text-center">{service.emoji}</div>
-        <h3 className="text-xl font-bold mb-3 text-center" style={{ color: service.color, fontFamily: 'Georgia, serif' }}>
+      {/* Photo */}
+      <div className="h-48 overflow-hidden">
+        <img
+          src={service.img}
+          alt={service.title}
+          loading="lazy"
+          className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+        />
+      </div>
+      <div className="p-5 flex flex-col">
+        <h3 className="text-xl font-bold mb-2 text-center" style={{ color: '#800020', fontFamily: 'Georgia, serif' }}>
           {service.title}
         </h3>
-        <p className="text-sm leading-relaxed mb-6 flex-1 text-center" style={{ color: '#5a3020' }}>
+        <p className="text-sm leading-relaxed mb-5 text-center flex-1" style={{ color: '#5a3020' }}>
           {service.description}
         </p>
         <motion.a
@@ -78,8 +62,15 @@ export default function Services() {
   const titleInView = useInView(titleRef, { once: true })
 
   return (
-    <section id="services" className="py-20 px-4" style={{ background: '#fdf6e3' }}>
-      <div className="max-w-6xl mx-auto">
+    <section id="services" className="py-20 pb-32 px-4 relative overflow-hidden">
+      {/* Background photo */}
+      <div
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: `url('${photos.services1}')` }}
+      />
+      <div className="absolute inset-0" style={{ background: 'rgba(253,246,227,0.55)' }} />
+
+      <div className="max-w-6xl mx-auto relative z-10">
         <motion.div
           ref={titleRef}
           className="text-center mb-14"
@@ -102,6 +93,13 @@ export default function Services() {
             <ServiceCard key={service.title} service={service} index={i} />
           ))}
         </div>
+      </div>
+
+      {/* Wave into Pricing — fill with Pricing's dark bg */}
+      <div className="absolute bottom-0 left-0 w-full overflow-hidden leading-none">
+        <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style={{ display: 'block', width: '100%', height: '80px' }}>
+          <path d="M0,40 C320,0 640,80 960,40 C1120,20 1280,60 1440,40 L1440,80 L0,80 Z" fill="#3a0010" />
+        </svg>
       </div>
     </section>
   )

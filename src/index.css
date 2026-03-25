@@ -1,29 +1,28 @@
 @import "tailwindcss";
 
-@theme {
-  --color-gold: #d4a017;
-  --color-gold-light: #f0c040;
-  --color-maroon: #800020;
-  --color-maroon-dark: #5a0015;
-  --color-brown: #6b3a2a;
-  --color-brown-light: #c8956c;
-  --color-cream: #fdf6e3;
-}
-
 * {
   scroll-behavior: smooth;
+  box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  font-family: 'Georgia', serif;
-  background-color: #fdf6e3;
+  font-family: 'Cormorant Garamond', 'Georgia', serif;
+  background-color: #0d0005;
   color: #3a2010;
 }
 
 #root {
   width: 100%;
   overflow-x: hidden;
+}
+
+/* Royal gold gradient text */
+.royal-text {
+  background: linear-gradient(135deg, #c8960c, #f5d060, #c8960c, #e8b830);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .whatsapp-btn {
@@ -36,32 +35,62 @@ body {
 
 .whatsapp-btn:hover {
   transform: scale(1.05);
-  box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
-}
-
-.gold-gradient {
-  background: linear-gradient(135deg, #d4a017, #f0c040, #d4a017);
-}
-
-.maroon-gradient {
-  background: linear-gradient(135deg, #800020, #5a0015);
+  box-shadow: 0 8px 30px rgba(37, 211, 102, 0.5);
 }
 
 .section-title {
-  font-family: 'Georgia', serif;
-  color: #800020;
-  text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+  font-family: 'Playfair Display', 'Georgia', serif;
+  background: linear-gradient(135deg, #800020, #5a0015);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gold-divider {
+  width: 80px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #d4a017, #f0c040, #d4a017, transparent);
+  margin: 0 auto;
+  border-radius: 2px;
 }
 
 .card-shadow {
-  box-shadow: 0 4px 20px rgba(107, 58, 42, 0.15);
+  box-shadow: 0 8px 32px rgba(107, 58, 42, 0.18);
 }
 
-@keyframes bounce-slow {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
+.royal-card {
+  background: rgba(255,255,255,0.97);
+  border: 1px solid rgba(212,160,23,0.25);
+  box-shadow: 0 8px 32px rgba(107,58,42,0.12), inset 0 1px 0 rgba(255,255,255,0.8);
 }
 
-.animate-bounce-slow {
-  animation: bounce-slow 2s ease-in-out infinite;
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.shimmer-gold {
+  background: linear-gradient(90deg, #c8960c 0%, #f5d060 25%, #e8b830 50%, #f5d060 75%, #c8960c 100%);
+  background-size: 200% auto;
+  animation: shimmer 3s linear infinite;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33% { transform: translateY(-12px) rotate(3deg); }
+  66% { transform: translateY(-6px) rotate(-3deg); }
+}
+
+.float-anim { animation: float 4s ease-in-out infinite; }
+
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+.pulse-ring {
+  animation: pulse-ring 2s ease-out infinite;
 }
